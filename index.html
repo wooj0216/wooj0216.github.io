@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woojeong Jin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+
+        /* Header / Name */
+        .name {
+            font-size: 2.6em;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+        .name .first { color: #4a9eff; }
+        .name .last { color: #ffffff; }
+
+        /* Profile Section */
+        .profile {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        .profile-photo-wrapper {
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #2a2a4a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: #4a9eff;
+            border: 3px solid #4a9eff33;
+        }
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .profile-bio {
+            flex: 1;
+        }
+        .profile-bio p {
+            margin-bottom: 12px;
+            color: #c8c8d8;
+        }
+        .profile-bio a {
+            color: #4a9eff;
+            text-decoration: none;
+        }
+        .profile-bio a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact Icons */
+        .contact-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+        }
+        .contact-links a {
+            color: #8888aa;
+            font-size: 1.3em;
+            transition: color 0.2s;
+        }
+        .contact-links a:hover {
+            color: #4a9eff;
+        }
+
+        /* Divider */
+        .divider {
+            border: none;
+            border-top: 1px solid #333355;
+            margin: 45px 0;
+        }
+
+        /* Section Titles */
+        h2 {
+            color: #4a9eff;
+            font-size: 1.6em;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        /* Education */
+        .edu-item {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .edu-item::before {
+            content: "\2022";
+            position: absolute;
+            left: 0;
+            color: #4a9eff;
+        }
+        .edu-item .school {
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .edu-item .details {
+            color: #a0a0b8;
+        }
+
+        /* Research Interests */
+        .interests {
+            color: #c8c8d8;
+            margin-bottom: 10px;
+        }
+        .interest-tag {
+            display: inline-block;
+            background: #2a2a4a;
+            color: #8ab4f8;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin: 4px 4px 4px 0;
+            font-size: 0.88em;
+            border: 1px solid #3a3a5a;
+        }
+
+        /* Publications */
+        .pub-category {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 30px 0 20px 0;
+        }
+
+        .pub-item {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 35px;
+            align-items: flex-start;
+        }
+        .pub-thumbnail {
+            flex-shrink: 0;
+            width: 160px;
+            position: relative;
+        }
+        .pub-thumbnail img {
+            width: 160px;
+            height: auto;
+            border-radius: 4px;
+            border: 1px solid #333355;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .pub-thumbnail img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 20px rgba(74, 158, 255, 0.25);
+            z-index: 10;
+            position: relative;
+        }
+        .pub-badge {
+            display: block;
+            text-align: center;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+        .badge-cvpr { background: #d4a017; }
+        .badge-eccv { background: #d4a017; }
+        .badge-pr { background: #5a8f3c; }
+        .badge-under-review { background: #666688; }
+
+        .pub-info {
+            flex: 1;
+        }
+        .pub-title {
+            font-size: 1.0em;
+            font-weight: 600;
+            color: #4a9eff;
+            text-decoration: none;
+            line-height: 1.5;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .pub-title:hover {
+            text-decoration: underline;
+        }
+        .pub-authors {
+            color: #a0a0b8;
+            font-size: 0.9em;
+            margin-bottom: 4px;
+        }
+        .pub-authors .me {
+            font-weight: 700;
+            color: #e0e0e0;
+        }
+        .pub-venue {
+            font-style: italic;
+            color: #7a7a9a;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+        }
+        .pub-links {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pub-link {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-decoration: none;
+            color: #fff;
+            transition: opacity 0.2s;
+        }
+        .pub-link:hover { opacity: 0.85; }
+        .pub-link.arxiv { background: #b33b3b; }
+        .pub-link.pdf { background: #3b6fb3; }
+        .pub-link.project { background: #3b7fb3; }
+        .pub-link.github { background: #333; }
+
+        /* Lightbox / Fullscreen overlay */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+        .lightbox.active {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            animation: lightboxIn 0.3s ease;
+        }
+        @keyframes lightboxIn {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: #fff;
+            font-size: 2em;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        .lightbox-close:hover { opacity: 1; }
+
+        /* Research Experience */
+        .exp-item {
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 2px solid #333355;
+        }
+        .exp-title {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 1.0em;
+        }
+        .exp-org {
+            color: #8ab4f8;
+            font-size: 0.9em;
+        }
+        .exp-period {
+            color: #7a7a9a;
+            font-size: 0.85em;
+            margin-bottom: 6px;
+        }
+        .exp-desc {
+            color: #a0a0b8;
+            font-size: 0.9em;
+        }
+        .exp-keywords {
+            margin-top: 4px;
+        }
+        .exp-keywords span {
+            display: inline-block;
+            background: #2a2a4a;
+            color: #8ab4f8;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.78em;
+            margin: 2px 3px 2px 0;
+            border: 1px solid #3a3a5a;
+        }
+
+        /* Honors */
+        .honor-item {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .honor-item::before {
+            content: "\2022";
+            position: absolute;
+            left: 0;
+            color: #4a9eff;
+        }
+        .honor-name {
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .honor-details {
+            color: #a0a0b8;
+            font-size: 0.9em;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #555570;
+            font-size: 0.8em;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #252545;
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: #4a9eff;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1em;
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .scroll-top.visible { opacity: 0.8; }
+        .scroll-top:hover { opacity: 1; }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            .profile { flex-direction: column; align-items: center; text-align: center; }
+            .contact-links { justify-content: center; }
+            .pub-item { flex-direction: column; }
+            .pub-thumbnail { width: 100%; max-width: 250px; }
+            .pub-thumbnail img { width: 100%; }
+            .name { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Name -->
+        <h1 class="name"><span class="first">WOOJEONG</span> <span class="last">JIN</span></h1>
+
+        <!-- Profile -->
+        <div class="profile">
+            <div class="profile-photo-wrapper">
+                <div class="profile-photo">
+                    <!-- Replace with your photo: <img src="images/profile.jpg" alt="Woojeong Jin"> -->
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="profile-bio">
+                <p>I am a M.S. student in <a href="https://cvlab.kaist.ac.kr/" target="_blank">CVLAB@KAIST AI</a> under the advisement of Prof. <a href="https://cvlab.kaist.ac.kr/members" target="_blank">Seungryong Kim</a>.</p>
+                <p>My research interest lies in understanding the real world through visual information, with the goal of solving practical problems. In particular, my current research focuses on Multimodal Large Language Models (MLLMs), Agentic AI, and Referring Image/Video Object Segmentation.</p>
+                <p>Before joining KAIST, I received my B.S. in Biomedical Engineering from Korea University.</p>
+                <p>If you have any questions or would like to connect, feel free to reach out via email (<a href="mailto:wooj0216@kaist.ac.kr">wooj0216@kaist.ac.kr</a>)!</p>
+                <div class="contact-links">
+                    <a href="mailto:wooj0216@kaist.ac.kr" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://scholar.google.com/citations?user=zWIsRzgAAAAJ&hl=ko" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                    <a href="https://github.com/wooj0216" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Research Interests -->
+        <h2>Research Interests</h2>
+        <div class="interests">
+            <span class="interest-tag">Multimodal Large Language Models (MLLMs)</span>
+            <span class="interest-tag">Agentic AI</span>
+            <span class="interest-tag">Image/Video Understanding</span>
+            <span class="interest-tag">Referring Image/Video Object Segmentation</span>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Education -->
+        <h2>Education</h2>
+        <div class="edu-item">
+            <span class="school">KAIST</span>, M.S. in Artificial Intelligence, <span class="details">Sep. 2024 - Present</span><br>
+            <span class="details">Supervisor: Prof. Seungryong Kim</span>
+        </div>
+        <div class="edu-item">
+            <span class="school">Korea University</span>, B.S. in Biomedical Engineering, <span class="details">Mar. 2020 - Aug. 2024</span>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Publications -->
+        <h2>Publications</h2>
+
+        <!-- International Conference -->
+        <div class="pub-category">International Conference</div>
+
+        <div class="pub-item">
+            <div class="pub-thumbnail">
+                <span class="pub-badge badge-cvpr">CVPR 2026</span>
+                <img src="images/InterRVOS.png" alt="InterRVOS" onclick="openLightbox(this)">
+            </div>
+            <div class="pub-info">
+                <a class="pub-title" href="#">InterRVOS: Interaction-aware Referring Video Object Segmentation</a>
+                <div class="pub-authors">
+                    <span class="me">Woojeong Jin</span>, Seongchan Kim, Jaeho Lee, Seungryong Kim
+                </div>
+                <div class="pub-venue">IEEE Conf. Computer Vision and Pattern Recognition (CVPR), 2026</div>
+                <div class="pub-links">
+                    <a class="pub-link arxiv" href="https://arxiv.org/abs/2506.02356" target="_blank">arXiv</a>
+                    <a class="pub-link pdf" href="papers/InterRVOS.pdf" target="_blank">PDF</a>
+                    <a class="pub-link github" href="https://github.com/cvlab-kaist/InterRVOS" target="_blank"><i class="fab fa-github"></i> Code</a>
+                    <a class="pub-link project" href="https://cvlab-kaist.github.io/InterRVOS/" target="_blank">Project Page</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-item">
+            <div class="pub-thumbnail">
+                <span class="pub-badge badge-cvpr">CVPR 2026 Findings</span>
+                <img src="images/Pose-dIVE.png" alt="Pose-dIVE" onclick="openLightbox(this)">
+            </div>
+            <div class="pub-info">
+                <a class="pub-title" href="#">Pose-dIVE: Pose-Diversified Augmentation with Diffusion Model for Person Re-Identification</a>
+                <div class="pub-authors">
+                    Hyeonsu Kim*, <span class="me">Woojeong Jin*</span>, Soowon Son, Junyoung Seo, Seokju Cho, JeongYeol Baek, Byeongwon Lee, Joungbin Lee, Seungryong Kim
+                </div>
+                <div class="pub-venue">IEEE Conf. Computer Vision and Pattern Recognition (CVPR) Findings, 2026</div>
+                <div class="pub-links">
+                    <a class="pub-link arxiv" href="https://arxiv.org/abs/2406.16042" target="_blank">arXiv</a>
+                    <a class="pub-link pdf" href="papers/Pose-dIVE.pdf" target="_blank">PDF</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Under Review -->
+        <div class="pub-category">Under Review</div>
+
+        <div class="pub-item">
+            <div class="pub-thumbnail">
+                <span class="pub-badge badge-under-review">Under Review</span>
+                <img src="images/AgentRVOS.png" alt="AgentRVOS" onclick="openLightbox(this)">
+            </div>
+            <div class="pub-info">
+                <a class="pub-title" href="#">AgentRVOS: Reasoning Over Object Tracks for Zero-shot Referring Video Object Segmentation</a>
+                <div class="pub-authors">
+                    <span class="me">Woojeong Jin*</span>, Jae Ho Lee*, Heeseong Shin, Seungho Jang, Junhwan Heo, Seungryong Kim
+                </div>
+                <div class="pub-venue">Under Review at ECCV 2026</div>
+                <div class="pub-links">
+                    <a class="pub-link pdf" href="papers/AgentRVOS.pdf" target="_blank">PDF</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="pub-item">
+            <div class="pub-thumbnail">
+                <span class="pub-badge badge-under-review">Under Review</span>
+                <img src="images/SOLA.png" alt="SOLA" onclick="openLightbox(this)">
+            </div>
+            <div class="pub-info">
+                <a class="pub-title" href="https://arxiv.org/abs/2412.01136" target="_blank">Referring Video Object Segmentation via Language-aligned Track Selection</a>
+                <div class="pub-authors">
+                    Seongchan Kim*, <span class="me">Woojeong Jin*</span>, Sangbeom Lim*, Heeji Yoon*, Hyunwook Choi, Seungryong Kim
+                </div>
+                <div class="pub-venue">Under Review at Pattern Recognition (PR)</div>
+                <div class="pub-links">
+                    <a class="pub-link arxiv" href="https://arxiv.org/abs/2412.01136" target="_blank">arXiv</a>
+                    <a class="pub-link pdf" href="papers/SOLA.pdf" target="_blank">PDF</a>
+                    <a class="pub-link github" href="https://github.com/cvlab-kaist/SOLA" target="_blank"><i class="fab fa-github"></i> Code</a>
+                    <a class="pub-link project" href="https://cvlab-kaist.github.io/SOLA/" target="_blank">Project Page</a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Research Experience -->
+        <h2>Research Experiences</h2>
+
+        <div class="exp-item">
+            <div class="exp-title">Unified Framework for Semantic Segmentation and Captioning</div>
+            <div class="exp-org">KAIST</div>
+            <div class="exp-period">Sep. 2024 - Sep. 2025 &middot; Samsung Electro-Mechanics (SEMCO)</div>
+            <div class="exp-desc">Developed an MLLM-based model that jointly performs anomaly detection, segmentation, and anomaly-type captioning for defect samples arising in manufacturing processes.</div>
+            <div class="exp-keywords">
+                <span>Anomaly Detection</span>
+                <span>VLM & MLLM</span>
+                <span>Segmentation and Captioning</span>
+            </div>
+        </div>
+
+        <div class="exp-item">
+            <div class="exp-title">Development of Deepfake Detection and OCR Text Extraction</div>
+            <div class="exp-org">KAIST</div>
+            <div class="exp-period">Sep. 2024 - Jun. 2025 &middot; PlantyNet</div>
+            <div class="exp-desc">Developed a high-performance, lightweight deepfake detection model leveraging pre-trained models, suitable for mobile deployment.</div>
+            <div class="exp-keywords">
+                <span>On-Device</span>
+                <span>Deepfake Detection</span>
+            </div>
+        </div>
+
+        <div class="exp-item">
+            <div class="exp-title">Development of Person Re-Identification for Security</div>
+            <div class="exp-org">Korea University</div>
+            <div class="exp-period">Jan. 2024 - Aug. 2024 &middot; SK Telecom (SKT)</div>
+            <div class="exp-desc">Developed a pose-diversified data augmentation approach to improve generalization in person re-identification across diverse scenarios.</div>
+            <div class="exp-keywords">
+                <span>Person Re-Identification</span>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Honors & Awards -->
+        <h2>Honors & Scholarships</h2>
+        <div class="honor-item">
+            <span class="honor-name">Semester High Honors</span>, <span class="honor-details">Fall 2022, Korea University &middot; Award for Academic Excellence</span>
+        </div>
+        <div class="honor-item">
+            <span class="honor-name">Academic Scholarship</span>, <span class="honor-details">Fall 2021 - Fall 2023, Korea University &middot; Received for Academic Excellence</span>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            &copy; 2025 Woojeong Jin. Powered by GitHub Pages.
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Scroll to top button
+        window.addEventListener('scroll', function() {
+            var btn = document.querySelector('.scroll-top');
+            if (window.scrollY > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+
+        // Lightbox
+        function openLightbox(imgEl) {
+            var lightbox = document.getElementById('lightbox');
+            var lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imgEl.src;
+            lightboxImg.alt = imgEl.alt;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            var lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
